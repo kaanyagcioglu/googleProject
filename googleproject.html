@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mini Google</title>
+<style>
+    body { font-family: Arial; text-align: center; margin-top: 120px; }
+
+    #images-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 6px 12px;
+        background: #f8f9fa;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    #search-box {
+        width: 420px;
+        padding: 12px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 24px;
+    }
+
+    .btn {
+        margin: 4px;
+        padding: 10px 20px;
+        background: #f8f9fa;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<button id="images-btn">Images</button>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg"
+     width="200">
+
+<br><br>
+
+<input id="search-box" placeholder="Google'da ara">
+
+<br>
+
+<button class="btn" id="search-btn">Google Search</button>
+<button class="btn" id="lucky-btn">Kendimi Şanslı Hissediyorum</button>
+
+<script>
+    const q = () => encodeURIComponent(document.getElementById("search-box").value);
+
+    document.getElementById("search-btn").onclick = () =>
+        window.location.href = "https://www.google.com/search?q=" + q();
+
+    
+    document.getElementById("lucky-btn").onclick = () =>
+        window.location.href = "https://www.google.com/search?btnI=I%27m+Feeling+Lucky&q=" + q();
+
+    document.getElementById("images-btn").onclick = () =>
+        window.location.href = "https://www.google.com/search?tbm=isch&q=" + q();
+
+    document.getElementById("search-box").addEventListener("keypress", e =>
+        e.key === "Enter" && (window.location.href = "https://www.google.com/search?q=" + q())
+    );
+</script>
+
+</body>
+</html>
